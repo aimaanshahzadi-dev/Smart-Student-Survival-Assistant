@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Student Survival Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">✦ Student Survival Assistant</div>
+    <div class="top-right">Your Personal Study Companion</div>
+</header>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h3>MAIN MENU</h3>
+        <button class="nav-btn active" data-page="dashboard">⌂ Dashboard</button>
+        <button class="nav-btn" data-page="profile">👤 Student Profile</button>
+        <button class="nav-btn" data-page="study">📚 Study Assistant</button>
+        <button class="nav-btn" data-page="tasks">✓ Study Planner</button>
+        <button class="nav-btn" data-page="assignments">📝 Assignments</button>
+        <button class="nav-btn" data-page="calculator">％ Marks Calculator</button>
+        <button class="nav-btn" data-page="quiz">🧠 Quiz Score</button>
+    </aside>
+
+    <main class="content">
+
+        <section id="dashboard" class="page active">
+            <div class="welcome">
+                <p class="eyebrow">YOUR ACADEMIC COMPANION</p>
+                <h1>Welcome to Your Student Hub! ✨</h1>
+                <p>Organize your studies, manage deadlines and improve your learning.</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>📚</span>
+                    <h2 id="taskCount">0</h2>
+                    <p>Study Tasks</p>
+                </div>
+                <div class="stat-card">
+                    <span>📝</span>
+                    <h2 id="assignmentCount">0</h2>
+                    <p>Assignments</p>
+                </div>
+                <div class="stat-card">
+                    <span>🎯</span>
+                    <h2>100%</h2>
+                    <p>Your Goal</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>🚀 Quick Access</h2>
+                <p>Choose a tool to start working.</p>
+                <div class="quick-grid">
+                    <button onclick="showPage('study')">Start Learning</button>
+                    <button onclick="showPage('tasks')">Add Study Task</button>
+                    <button onclick="showPage('calculator')">Calculate Marks</button>
+                    <button onclick="showPage('assignments')">Manage Assignments</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile" class="page">
+            <div class="heading">
+                <h1>Student Profile 👤</h1>
+                <p>Enter your academic information.</p>
+            </div>
+            <div class="panel form-panel">
+                <label>Full Name</label>
+                <input id="studentName" placeholder="Enter your name">
+
+                <label>University</label>
+                <select id="university">
+                    <option value="Emerson University Multan">Emerson University Multan</option>
+                </select>
+
+               <label>Faculty / Department</label>
+<select id="profileFaculty">
+    <option value="">Select Faculty</option>
+    <option value="Faculty of Computer Science and Emerging Technologies">
+        Faculty of Computer Science and Emerging Technologies
+    </option>
+</select>
+                <label>Degree Program</label>
+                <select id="degree">
+                    <option value="">Select Program</option>
+                </select>
+
+                <label>Semester</label>
+                <select id="semester">
+                    <option value="">Select Semester</option>
+                    <option>1st Semester</option>
+                    <option>2nd Semester</option>
+                    <option>3rd Semester</option>
+                    <option>4th Semester</option>
+                    <option>5th Semester</option>
+                    <option>6th Semester</option>
+                    <option>7th Semester</option>
+                    <option>8th Semester</option>
+                </select>
+
+                <button class="primary" onclick="saveProfile()">Save Profile</button>
+                <p id="profileMessage" class="message"></p>
+            </div>
+        </section>
+
+        <section id="study" class="page">
+            <div class="heading">
+                <h1>Study Assistant 📚</h1>
+                <p>Explore your university program and available study material.</p>
+            </div>
+
+            <div class="panel form-panel">
+                <label>Select University</label>
+                <select id="studyUniversity">
+                    <option value="Emerson University Multan">Emerson University Multan</option>
+                </select>
+
+                <label>Select Faculty</label>
+<select id="studyFaculty">
+    <option value="">Choose Faculty</option>
+    <option value="Faculty of Computer Science and Emerging Technologies">
+        Faculty of Computer Science and Emerging Technologies
+    </option>
+</select>
+
+<label>Select BS Program</label>
+<select id="studyProgram" disabled>
+    <option value="">First select faculty</option>
+</select>
+
+<label>Select Semester</label>
+<select id="studySemester" disabled>
+    <option value="">First select program</option>
+    <option value="1">1st Semester</option>
+    <option value="2">2nd Semester</option>
+    <option value="3">3rd Semester</option>
+    <option value="4">4th Semester</option>
+    <option value="5">5th Semester</option>
+    <option value="6">6th Semester</option>
+    <option value="7">7th Semester</option>
+    <option value="8">8th Semester</option>
+</select>
+                <label>Select Subject</label>
+                <select id="studySubject" disabled>
+                    <option value="">First select semester</option>
+                </select>
+
+                <label>Select Learning Mode</label>
+                <select id="studyMode">
+                    <option value="">Choose Mode</option>
+                    <option value="topics">Complete Syllabus</option>
+                    <option value="revision">Quick Revision</option>
+                </select>
+
+                <button class="primary" id="startLearningBtn" onclick="startLearning()">
+                    Start Learning
+                </button>
+
+                <div id="studyResult" class="result"></div>
+            </div>
+        </section>
+
+        <section id="tasks" class="page">
+            <div class="heading">
+                <h1>Study Planner ✓</h1>
+                <p>Plan your daily study activities.</p>
+            </div>
+            <div class="panel form-panel">
+                <label>Task Name</label>
+                <input id="taskTitle" placeholder="e.g. Revise C++ loops">
+
+                <label>Due Date</label>
+                <input type="date" id="taskDate">
+
+                <button class="primary" onclick="addTask()">Add Study Task</button>
+                <p id="taskMessage" class="message"></p>
+            </div>
+            <div class="panel">
+                <h2>Your Study Tasks</h2>
+                <div id="taskList"></div>
+            </div>
+        </section>
+
+        <section id="assignments" class="page">
+            <div class="heading">
+                <h1>Assignments 📝</h1>
+                <p>Keep track of your academic deadlines.</p>
+            </div>
+            <div class="panel form-panel">
+                <label>Assignment Title</label>
+                <input id="assignmentTitle" placeholder="Enter assignment title">
+
+                <label>Subject</label>
+                <input id="assignmentSubject" placeholder="Enter subject">
+
+                <label>Submission Date</label>
+                <input type="date" id="assignmentDate">
+
+                <button class="primary" onclick="addAssignment()">Add Assignment</button>
+                <p id="assignmentMessage" class="message"></p>
+            </div>
+            <div class="panel">
+                <h2>Your Assignments</h2>
+                <div id="assignmentList"></div>
+            </div>
+        </section>
+
+        <section id="calculator" class="page">
+            <div class="heading">
+                <h1>Marks Calculator ％</h1>
+                <p>Calculate your percentage and grade.</p>
+            </div>
+            <div class="panel form-panel">
+                <label>Obtained Marks</label>
+                <input type="number" id="obtained" placeholder="Enter obtained marks">
+
+                <label>Total Marks</label>
+                <input type="number" id="total" placeholder="Enter total marks">
+
+                <button class="primary" onclick="calculateMarks()">Calculate Result</button>
+                <div id="marksResult" class="result"></div>
+            </div>
+        </section>
+
+        
+<section id="quiz" class="page">
+
+    <div class="heading">
+        <h1>MCQ Quiz & Assessment 📝</h1>
+        <p>Test your knowledge by solving subject-wise MCQs.</p>
+    </div>
+
+    <div class="panel form-panel">
+
+        <label for="quizSubject">Select Subject</label>
+
+        <select id="quizSubject">
+            <option value="">Choose Subject</option>
+            <option value="Programming Fundamentals">Programming Fundamentals</option>
+            <option value="Discrete Structures">Discrete Structures</option>
+            <option value="Functional English">Functional English</option>
+            <option value="Applications of ICT">Applications of ICT</option>
+            <option value="Ideology and Constitution of Pakistan">Ideology and Constitution of Pakistan</option>
+        </select>
+
+        <button class="primary" onclick="startRealQuiz()">
+            Start Quiz
+        </button>
+
+        <div id="realQuizArea" style="display:none;"></div>
+        <div id="realQuizResult"></div>
+
+    </div>
+
+    <div class="panel form-panel">
+
+        <h2>Quiz Score Calculator</h2>
+
+        <label for="correct">Correct Answers</label>
+        <input type="number" id="correct" placeholder="Enter correct answers">
+
+        <label for="questions">Total Questions</label>
+        <input type="number" id="questions" placeholder="Enter total questions">
+
+        <button class="primary" onclick="calculateQuiz()">
+            Calculate Quiz Score
+        </button>
+
+        <div id="quizResult" class="result"></div>
+
+    </div>
+
+</section>
+        <footer>© 2026 Smart Student Survival Assistant | Made for Students 💜</footer>
+    </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
